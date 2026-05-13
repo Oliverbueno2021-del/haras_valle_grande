@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haras Valle Grande — Restaurante</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --verde-oscuro: #1a3a2a;
+      --verde-medio: #2d5a3f;
+      --verde-claro: #4a8c5c;
+      --dorado: #c8a45a;
+      --dorado-claro: #e8c47a;
+      --crema: #f7f2e8;
+      --blanco: #fefefe;
+      --gris-texto: #4a4a3a;
+      --gris-suave: #e8e3d5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      background: var(--crema);
+      color: var(--gris-texto);
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 2.5rem;
+      transition: background 0.4s, box-shadow 0.4s;
+    }
+    nav.scrolled {
+      background: var(--verde-oscuro);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--blanco);
+      letter-spacing: 0.05em;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--dorado-claro); }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      nav { padding: 1rem 1.5rem; }
+    }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      background:
+        linear-gradient(160deg, rgba(26,58,42,0.85) 0%, rgba(45,90,63,0.7) 60%, rgba(74,140,92,0.5) 100%),
+        url('https://lh3.googleusercontent.com/place-photos/AJRVUZPdq_A-dW6AoVAggGQ0AbqYed_YV3gJNgEW2JXmpOXtWdzI-egolW-CrbLcEqn10YJs0mAk7CjsDfwTDHa91oACtKNGksTd9--MxMzOU-EHDSAUEz36a47LZu36_ImkyFa2np4UXqOZs3V5dQg=s4800-w1600-h900') center/cover no-repeat;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 120px;
+      background: linear-gradient(to bottom, transparent, var(--crema));
+    }
+    .hero-contenido {
+      position: relative;
+      z-index: 2;
+      padding: 2rem;
+      max-width: 800px;
+    }
+    .hero-etiqueta {
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      color: var(--dorado-claro);
+      margin-bottom: 1.5rem;
+    }
+    .hero-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 600;
+      color: var(--blanco);
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+    .hero-subtitulo {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.2rem, 3vw, 2rem);
+      font-style: italic;
+      color: var(--dorado-claro);
+      margin-bottom: 2rem;
+    }
+    .hero-calificacion {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(200,164,90,0.4);
+      border-radius: 50px;
+      padding: 0.5rem 1.4rem;
+      color: var(--blanco);
+      font-size: 0.95rem;
+      margin-bottom: 2.5rem;
+      backdrop-filter: blur(6px);
+    }
+    .estrellas { color: var(--dorado-claro); letter-spacing: 2px; }
+    .hero-botones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .btn-principal {
+      background: var(--dorado);
+      color: var(--verde-oscuro);
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.2rem;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background 0.3s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-principal:hover { background: var(--dorado-claro); transform: translateY(-2px); }
+    .btn-secundario {
+      background: transparent;
+      color: var(--blanco);
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.9rem 2.2rem;
+      border-radius: 3px;
+      border: 1px solid rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: border-color 0.3s, background 0.3s;
+      display: inline-block;
+    }
+    .btn-secundario:hover { border-color: var(--dorado); background: rgba(200,164,90,0.1); }
+
+    /* SECCIONES */
+    section { padding: 5rem 1.5rem; }
+    .contenedor { max-width: 1100px; margin: 0 auto; }
+    .seccion-etiqueta {
+      font-weight: 300;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      color: var(--verde-claro);
+      margin-bottom: 0.8rem;
+    }
+    .seccion-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--verde-oscuro);
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .divisor {
+      width: 60px;
+      height: 2px;
+      background: var(--dorado);
+      margin-bottom: 1.5rem;
+    }
+
+    /* NOSOTROS */
+    #nosotros { background: var(--blanco); }
+    .nosotros-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .nosotros-imagen { position: relative; }
+    .nosotros-imagen img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+    }
+    .imagen-deco {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      width: 140px; height: 140px;
+      border: 3px solid var(--dorado);
+      border-radius: 4px;
+      z-index: -1;
+    }
+    .nosotros-texto p {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #5a5a4a;
+      margin-bottom: 1.2rem;
+    }
+    .insignias {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .insignia {
+      text-align: center;
+      padding: 1rem 0.5rem;
+      background: var(--crema);
+      border-radius: 4px;
+    }
+    .insignia-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--verde-oscuro);
+      display: block;
+    }
+    .insignia-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--verde-claro);
+    }
+
+    /* GALERÍA */
+    #galeria { background: var(--crema); }
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: 260px 260px;
+      gap: 12px;
+      margin-top: 3rem;
+    }
+    .galeria-grid .foto { overflow: hidden; border-radius: 4px; }
+    .galeria-grid .foto img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+    .galeria-grid .foto:hover img { transform: scale(1.06); }
+    .galeria-grid .foto:first-child { grid-column: 1; grid-row: 1 / 3; }
+
+    /* INFORMACIÓN */
+    #info { background: var(--verde-oscuro); color: var(--crema); }
+    #info .seccion-etiqueta { color: var(--dorado-claro); }
+    #info .seccion-titulo { color: var(--blanco); }
+    #info .divisor { background: var(--dorado); }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    .info-card {
+      border-left: 2px solid var(--dorado);
+      padding-left: 1.5rem;
+    }
+    .info-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--dorado-claro);
+      margin-bottom: 0.8rem;
+    }
+    .info-card p, .info-card a {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: rgba(247,242,232,0.8);
+      text-decoration: none;
+    }
+    .info-card a:hover { color: var(--dorado-claro); }
+    .horarios-tabla { width: 100%; border-collapse: collapse; }
+    .horarios-tabla tr td { padding: 3px 0; font-size: 0.9rem; color: rgba(247,242,232,0.8); }
+    .horarios-tabla tr td:first-child { font-weight: 700; color: var(--crema); min-width: 100px; }
+
+    /* OPINIONES */
+    #opiniones { background: var(--blanco); }
+    .opiniones-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .opinion-card {
+      background: var(--crema);
+      border-radius: 4px;
+      padding: 1.8rem;
+      border-top: 3px solid var(--dorado);
+    }
+    .opinion-estrellas { color: var(--dorado); font-size: 1.1rem; margin-bottom: 0.8rem; }
+    .opinion-texto {
+      font-style: italic;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #5a5a4a;
+      margin-bottom: 1.2rem;
+    }
+    .opinion-autor {
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      color: var(--verde-oscuro);
+    }
+
+    /* UBICACIÓN */
+    #ubicacion { background: var(--crema); }
+    .ubicacion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+    .mapa-placeholder {
+      height: 350px;
+      background: var(--gris-suave);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .mapa-placeholder iframe { width: 100%; height: 100%; border: none; }
+    .ubicacion-detalles p {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #5a5a4a;
+    }
+    .ico { display: inline-block; width: 22px; height: 22px; margin-top: 2px; flex-shrink: 0; }
+
+    /* FOOTER */
+    footer {
+      background: #0f2218;
+      color: rgba(247,242,232,0.55);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+    }
+    footer span { color: var(--dorado); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nosotros-grid, .ubicacion-grid { grid-template-columns: 1fr; }
+      .galeria-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .galeria-grid .foto:first-child { grid-column: auto; grid-row: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="navbar">
+    <div class="nav-logo">Haras Valle Grande</div>
+    <ul class="nav-links">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#info">Horarios</a></li>
+      <li><a href="#opiniones">Opiniones</a></li>
+      <li><a href="#ubicacion">Ubicación</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-contenido">
+      <p class="hero-etiqueta">Cuautinchán, Puebla · Restaurante Mexicano</p>
+      <h1 class="hero-titulo">Haras<br>Valle Grande</h1>
+      <p class="hero-subtitulo">Sabores del campo, alma de México</p>
+      <div class="hero-calificacion">
+        <span class="estrellas">★★★★★</span>
+        <strong>4.4</strong>
+        <span style="opacity:0.7">· 1,029 opiniones</span>
+      </div>
+      <div class="hero-botones">
+        <a href="tel:+522213607072" class="btn-principal">Llamar para reservar</a>
+        <a href="#info" class="btn-secundario">Ver horarios</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="nosotros">
+    <div class="contenedor">
+      <div class="nosotros-grid">
+        <div class="nosotros-imagen">
+          <img src="https://lh3.googleusercontent.com/place-photos/AJRVUZOQxAmLSpVHwm_GNg-U0b_WXO8uQasdVbbKXrT3DFilCcz4rE6_F8Bkpo-_kARyBbi273suOs_XX4kcIOsAvEhI9JRHo7UmBFNRIL6SlMsdiErrELOFXRDSe4kedlhCgDvZhIiuWjxgfEzdC1U=s4800-w800-h600" alt="Vista del restaurante" />
+          <div class="imagen-deco"></div>
+        </div>
+        <div class="nosotros-texto">
+          <p class="seccion-etiqueta">Nuestra historia</p>
+          <h2 class="seccion-titulo">Un rincón mágico entre la naturaleza</h2>
+          <div class="divisor"></div>
+          <p>Enclavado en el corazón de la Ciudad Ecológica de Cuautinchán, Puebla, Haras Valle Grande es un refugio donde la gastronomía mexicana se funde con la serenidad del campo.</p>
+          <p>Desde el desayuno hasta la cena de los viernes y sábados, ofrecemos platillos elaborados con ingredientes frescos y recetas de tradición poblana.</p>
+          <div class="insignias">
+            <div class="insignia">
+              <span class="insignia-num">4.4</span>
+              <span class="insignia-label">Calificación</span>
+            </div>
+            <div class="insignia">
+              <span class="insignia-num">+1K</span>
+              <span class="insignia-label">Opiniones</span>
+            </div>
+            <div class="insignia">
+              <span class="insignia-num">$200</span>
+              <span class="insignia-label">Precio/persona</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="galeria">
+    <div class="contenedor">
+      <p class="seccion-etiqueta">Imágenes</p>
+      <h2 class="seccion-titulo">Galería del lugar</h2>
+      <div class="divisor"></div>
+      <div class="galeria-grid">
+        <div class="foto"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZPdq_A-dW6AoVAggGQ0AbqYed_YV3gJNgEW2JXmpOXtWdzI-egolW-CrbLcEqn10YJs0mAk7CjsDfwTDHa91oACtKNGksTd9--MxMzOU-EHDSAUEz36a47LZu36_ImkyFa2np4UXqOZs3V5dQg=s4800-w800-h600" alt="Foto 1" /></div>
+        <div class="foto"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZO3s--L6HhbI3L158DxS3wKyl4jJWkx7y7osMIn4eUzVACEot52sLAl0mSYplD0tnEtOJubuESX8unZosJb2LvAzc-ICkN8b9t-Hkf19mLM0HVdz5Q2XRdO55pXUC4yUg2E9VitudU3-xI=s4800-w800-h600" alt="Foto 2" /></div>
+        <div class="foto"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMFGbxp_IzGhplnuwVE1rsa4w5wkvwfb1l8EImM9_FfDOGxYqUnwegCOS6ct9bDHD7N9JcKkxsEQGljtyRYhCTobTqXuJAMWML2p4A2VKC8ujLK4jd-3WoIlDWq_sH_qffhlK-eI55QWWWVORA80FOF=s4800-w800-h600" alt="Foto 3" /></div>
+        <div class="foto"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZMVa6HZrtuOQ4g-QQzVG1RYIDcaCKDeq7s8kGey8QLRdCly8nUU9S00oKdQRDw4Gf3jUsl2G7QwPS2mGa6Z5g0byypPtkMEVE6qs-UYwp3TkzI4CaXtUID2kGt4xRzjjsgVkHwd5JBNS9ZSbA=s4800-w800-h600" alt="Foto 4" /></div>
+        <div class="foto"><img src="https://lh3.googleusercontent.com/place-photos/AJRVUZOQxAmLSpVHwm_GNg-U0b_WXO8uQasdVbbKXrT3DFilCcz4rE6_F8Bkpo-_kARyBbi273suOs_XX4kcIOsAvEhI9JRHo7UmBFNRIL6SlMsdiErrELOFXRDSe4kedlhCgDvZhIiuWjxgfEzdC1U=s4800-w800-h600" alt="Foto 5" /></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="info">
+    <div class="contenedor">
+      <p class="seccion-etiqueta">Planifica tu visita</p>
+      <h2 class="seccion-titulo">Información práctica</h2>
+      <div class="divisor"></div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Horarios</h3>
+          <table class="horarios-tabla">
+            <tr><td>Lunes</td><td>10:00 AM – 5:00 PM</td></tr>
+            <tr><td>Martes</td><td>10:00 AM – 5:00 PM</td></tr>
+            <tr><td>Miércoles</td><td>10:00 AM – 5:00 PM</td></tr>
+            <tr><td>Jueves</td><td>10:00 AM – 5:00 PM</td></tr>
+            <tr><td>Viernes</td><td>10:00 AM – 8:00 PM</td></tr>
+            <tr><td>Sábado</td><td>10:00 AM – 8:00 PM</td></tr>
+            <tr><td>Domingo</td><td>10:00 AM – 5:00 PM</td></tr>
+          </table>
+        </div>
+        <div class="info-card">
+          <h3>Contacto</h3>
+          <p><a href="tel:+522213607072">📞 221 360 7072</a></p>
+          <p style="margin-top:1rem;">Consumo en el lugar, para llevar y a domicilio.</p>
+          <p style="margin-top:0.8rem;">Precio: <strong style="color:var(--crema);">$200 – $300 MXN</strong> por persona.</p>
+        </div>
+        <div class="info-card">
+          <h3>Recomendaciones</h3>
+          <p>Visita preferentemente en fin de semana para disfrutar el menú completo. Los lunes puede haber opciones limitadas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="opiniones">
+    <div class="contenedor">
+      <p class="seccion-etiqueta">Lo que dicen nuestros visitantes</p>
+      <h2 class="seccion-titulo">Opiniones</h2>
+      <div class="divisor"></div>
+      <div class="opiniones-grid">
+        <div class="opinion-card">
+          <div class="opinion-estrellas">★★★★★</div>
+          <p class="opinion-texto">"Este lugar es mágico por su silencio y el bosque cercano. Me enamoré del ambiente, las flores y los detalles preciosos que hay por todos lados."</p>
+          <span class="opinion-autor">Visitante entusiasta</span>
+        </div>
+        <div class="opinion-card">
+          <div class="opinion-estrellas">★★★★☆</div>
+          <p class="opinion-texto">"Vale la pena el viaje. Probamos la arrachera con enchiladas y estuvo muy rica. Recomiendo ir de fin de semana para tener el menú completo."</p>
+          <span class="opinion-autor">Visitante habitual</span>
+        </div>
+        <div class="opinion-card">
+          <div class="opinion-estrellas">★★★★★</div>
+          <p class="opinion-texto">"El desayuno es realmente bueno y el precio justo. La vista y la ubicación son increíbles. El omelette de salmón me pareció excelente."</p>
+          <span class="opinion-autor">Viajero gastronómico</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ubicacion">
+    <div class="contenedor">
+      <p class="seccion-etiqueta">Cómo llegar</p>
+      <h2 class="seccion-titulo">Ubicación</h2>
+      <div class="divisor"></div>
+      <div class="ubicacion-grid">
+        <div class="mapa-placeholder">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3772!2d-98.1172818!3d18.9950654!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85c9954649ff4935%3A0xb5a78a7e2885bd9a!2sHaras%20Valle%20Grande%20Restaurant!5e0!3m2!1ses!2smx!4v1"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+        <div class="ubicacion-detalles">
+          <p>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--verde-claro)" stroke-width="1.8"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Camino a Valle Grande 6501 Residencial, Av. Las Haras, Ciudad Ecológica, 72980 Cuautinchán, Puebla.
+          </p>
+          <p>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--verde-claro)" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.15 11a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.06 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21 16.92z"/></svg>
+            <a href="tel:+522213607072" style="color:var(--verde-oscuro);text-decoration:none;font-weight:700;">221 360 7072</a>
+          </p>
+          <p>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--verde-claro)" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            Abierto todos los días de 10:00 a.m. Viernes y sábados hasta las 8:00 p.m.
+          </p>
+          <p>
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="var(--verde-claro)" stroke-width="1.8"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            $200 – $300 MXN por persona
+          </p>
+          <a href="https://maps.google.com/?cid=13089583116425964954" target="_blank" class="btn-principal" style="margin-top:1.5rem;">Ver en Google Maps</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 <span>Haras Valle Grande</span> · Cuautinchán, Puebla · México</p>
+    <p style="margin-top:0.5rem;">Restaurante mexicano · Consumo en el lugar · Para llevar · A domicilio</p>
+  </footer>
+
+  <script>
+    const nav = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+    });
+  </script>
+
+</body>
+</html>
